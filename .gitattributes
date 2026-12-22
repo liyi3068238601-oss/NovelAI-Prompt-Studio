@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
 sources/langbai/capsules.csv -text whitespace=cr-at-eol
+*.xz binary
+studio/classic-data.js -text
+sources/*/LICENSE -text whitespace=cr-at-eol

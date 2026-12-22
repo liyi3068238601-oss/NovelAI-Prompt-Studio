@@ -159,9 +159,12 @@ def details(lib, number, mode="详情"):
         print("请输入来源记录编号，例如 /详情 983")
         return
     path = " / ".join(json.loads(r["path_json"]))
-    print(f"#{r['id']}  {r['title']}  [{r['model']} · {r['doc']} · {r['start']}–{r['end']}]")
+    positions = f" · {r['start']}–{r['end']}" if "start" in r.keys() else ""
+    print(f"#{r['id']}  {r['title']}  [{r['model']} · {r['doc']}{positions}]")
     print(path)
-    if mode in ("原文","整段"):
+    if mode in ("原文","整段") and not positions:
+        print("当前使用整理版词库，未包含文档原文。以下是整理后的内容。")
+    elif mode in ("原文","整段"):
         print(r["member"] or r["source"])
         start,end = r["start"],r["end"]
         if mode=="整段":

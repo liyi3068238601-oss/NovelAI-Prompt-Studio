@@ -1,0 +1,56 @@
+{
+  "downloaded": "2026-12-22T18:49:46+08:00",
+  "commit": "ca45dd8e177c947259428a93577fca04d28b117c",
+  "license": "MIT",
+  "files": [
+    {
+      "file": "sources/langbai/src/prompt-data.ts",
+      "bytes": 69519,
+      "sha256": "9afaa5edc6536dc46c9e4e3fa71d9cd8cbf27f69b6f305ed79ccdb83857d4259",
+      "url": "https://raw.githubusercontent.com/2786886095/novelai-image-desktop/ca45dd8e177c947259428a93577fca04d28b117c/src/prompt-data.ts"
+    },
+    {
+      "file": "sources/langbai/src/capsule-data.ts",
+      "bytes": 94118,
+      "sha256": "f28d9d06cd23ab824a731352c93b8ae7a534836ce93c821fc89d302701a3999e",
+      "url": "https://raw.githubusercontent.com/2786886095/novelai-image-desktop/ca45dd8e177c947259428a93577fca04d28b117c/src/capsule-data.ts"
+    },
+    {
+      "file": "sources/langbai/LICENSE",
+      "bytes": 1085,
+      "sha256": "8ce853e17881d0cf63c5c63a073ed37f1ad079809abed9d6b7553eabc4d7749d",
+      "url": "https://raw.githubusercontent.com/2786886095/novelai-image-desktop/ca45dd8e177c947259428a93577fca04d28b117c/LICENSE"
+    }
+  ],
+  "batches": [
+    {
+      "name": "CAPSULE_BUILTIN",
+      "input": 446,
+      "added": 446
+    },
+    {
+      "name": "CAPSULE_EXTRA",
+      "input": 2245,
+      "added": 1796
+    },
+    {
+      "name": "CAPSULE_EXTRA2",
+      "input": 1462,
+      "added": 1446
+    },
+    {
+      "name": "CAPSULE_EXTRA3",
+      "input": 436,
+      "added": 433
+    }
+  ],
+  "output": {
+    "file": "sources/langbai/capsules.csv",
+    "bytes": 166788,
+    "sha256": "08d2b02a02c5bf84b61a24cf7d18c934fa2a5fc235c287eb64f04f26959163c1",
+    "categories": 14,
+    "subgroups": 112,
+    "rows": 4121,
+    "distinct_tags": 4073
+  }
+}

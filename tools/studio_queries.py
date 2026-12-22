@@ -269,8 +269,11 @@ def _detail(db, ident):
     result = _combo(row)
     result["parts"] = [dict(r) for r in db.execute("""SELECT kind,label,value FROM books.parts
                     WHERE record_id=? ORDER BY seq""", (ident,))]
-    result["raw"] = "\n".join(r[0] for r in db.execute("""SELECT text FROM books.lines
-        WHERE doc=? AND pos BETWEEN ? AND ? ORDER BY pos""", (row["doc"],row["start"],row["end"])))
+    result["raw"] = ""
+    result["processed"] = "start" not in row.keys()
+    if not result["processed"]:
+        result["raw"] = "\n".join(r[0] for r in db.execute("""SELECT text FROM books.lines
+            WHERE doc=? AND pos BETWEEN ? AND ? ORDER BY pos""", (row["doc"],row["start"],row["end"])))
     result["urls"] = [r[0] for r in db.execute("SELECT url FROM books.previews WHERE record_id=?", (ident,))]
     result["items"] = [dict(r) for r in db.execute("""SELECT id,title,slot,prompt FROM books.records
                       WHERE parent=? ORDER BY ordinal""", (ident,))]

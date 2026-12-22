@@ -4,27 +4,36 @@
 
 工作台只处理文本。日常运行无须联网、登录或配置 API，生成图片的操作留在绘图工具中。
 
-## 快速开始
+## 换电脑或首次使用
 
-需要 Python 3.12，运行时只用标准库。首次使用在仓库根目录执行以下命令。
+1. 安装 Python 3.12，下载并完整解压 [主分支 ZIP](https://github.com/liyi3068238601-oss/NovelAI-Prompt-Studio/archive/refs/heads/main.zip)，也可以用 Git 克隆本仓库。
+2. Windows 用户双击 [启动提示词工作台.cmd](启动提示词工作台.cmd)。首次启动会在本机自动解压、核验四个整理数据包并建立 SQLite 索引，请等到浏览器打开。以后直接启动。双击 [离线查词.cmd](离线查词.cmd) 也会在首次使用时还原。
+3. 打开[本机工作台](http://127.0.0.1:18749/)或[独立词库](http://127.0.0.1:18749/library)。服务只监听本机，空闲 30 分钟后自动退出。
+
+下载仓库后可完全离线使用，只需要 Python 标准库。其他平台或命令行用户在仓库根目录执行以下命令。已有数据库请跳过第一行。
 
 ```sh
-python -B -X utf8 tools/prepare_classic.py
-python -B -X utf8 tools/public_catalog.py
+python -B -X utf8 tools/restore_library.py
 python -B -X utf8 tools/studio_server.py
 ```
 
-第一步从 LFN 锁定提交获取随机词表并校验 SHA-256。已有对应文件时可离线执行 `python -B -X utf8 tools/prepare_classic.py --source path/to/nai_official_random_wordlists.json`。第二步创建本地示例数据库，仅在全新目录执行一次，不会覆盖已有数据库。已有完整工作台的用户可以直接启动，无须重建词库。
+**已有工作台**　恢复脚本不会覆盖现有数据库。需要保留原文查询时，沿用原来的工作目录。曾经初始化过示例库的用户可以在新目录解压最新版并启动。浏览器中的历史、固定词、收藏、预设与草稿需要单独迁移。
 
-之后在 Windows 上双击 [启动提示词工作台.cmd](启动提示词工作台.cmd) 即可。服务只监听本机的 [工作台](http://127.0.0.1:18749/) 和 [独立词库](http://127.0.0.1:18749/library)，空闲 30 分钟后自动退出。可用 `--port 18751 --no-browser` 在独立端口启动测试实例。
+## 整理版词库
 
-**公开版数据范围**　仓库提供 4,121 条已分类的 Langbai 灵感胶囊记录、补充角色以及按模型区分的原创示例组合。公开版用于开发、体验和验证三层检索。私人词表、个人法典、下载的原始随机词表和构建后的数据库均不随仓库分发。完整本地库仍可沿用原路径和校验规则。部分词表含成人向文字。
+| 层次 | 收录内容 |
+| --- | --- |
+| 基础标签 | 673,573 个不同英文键，24 个大类、278 个小类，含中英文检索、别名、作品与角色关系、灵感胶囊和 Danbooru 分组 |
+| 完整组合 | 20,920 套去重组合，保留标点、顺序、权重、正负面与角色分段，含 32 套服装和 154 个单品 |
+| 法典索引 | 26,731 条整理记录，保留分类、中文说明、模型、组合引用和图鉴链接。N4.5、N5、旧版和未标注版本分别检索 |
+
+[数据包与导入说明](library/README.md) 列出了格式、来源和校验方法。仓库没有三份私人原件、解压口令、法典逐段全文或本机数据库。整理版详情显示组合和说明，只有另行导入原件的本地版可查原始段落。部分词表含成人向文字。
 
 ## 写词与固定标签
 
 - 在「描述画面」或「排除内容」输入 `流萤` 或 `backl`。用方向键选择，Tab 或回车插入，Esc 收起。切换 Tag 视图可拖动排序，Alt 加滚轮调权重。
 - 在「固定词」中保存角色、画师串或固定排除内容。绿色锁表示固定正面词，紫红色锁表示固定负面词。点击锁即可修改。文本与 Tag 模式都会显示固定词，重抽和清空只影响可编辑部分。
-- 在「词库」浏览基础标签、完整组合和法典原文。模型决定选用的组合分册。复制可以选择当前正面、负面、两段或全部角色。
+- 在「词库」浏览基础标签、完整组合和法典条目。模型决定选用的组合分册。复制可以选择当前正面、负面、两段或全部角色。
 - Ctrl + Z 撤销，Ctrl + Shift + Z 重做，Ctrl + S 保存方案。编辑框的时钟可对照最近 60 秒的修改。草稿、方案、收藏、最近 45 条历史与随机配置保存在当前浏览器的站点数据中。更换浏览器或端口会使用独立记录。
 
 ## 四种随机模式
@@ -48,9 +57,11 @@ python -B -X utf8 tools/studio_server.py
 
 - [studio/app.js](studio/app.js) 管理编辑、随机配置和浏览器保存。[composer.js](studio/composer.js) 控制概率和组合，[identity.js](studio/identity.js) 识别角色，[scenes.js](studio/scenes.js) 处理场景关联。
 - [studio_server.py](tools/studio_server.py) 提供回环 HTTP 服务。[studio_queries.py](tools/studio_queries.py) 只读查询 SQLite，[studio_pools.py](tools/studio_pools.py) 按模型构建候选。
-- 初始化后使用 Node.js 22.7 或更新版本运行离线回归。最后一项需要启动本地工作台。
+- 还原后可使用以下命令核验。第一项只针对整理版，JavaScript 回归需 Node.js，最后一项需先启动工作台。
 
 ```sh
+python -B -X utf8 tools/restore_library.py --check
+python -B -X utf8 tools/verify_pools.py
 node tools/verify_web.mjs
 node tools/verify_classic.mjs
 node tools/verify_identity.mjs

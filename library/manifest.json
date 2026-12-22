@@ -1,0 +1,51 @@
+{
+  "version": 7302,
+  "files": {
+    "core": {
+      "tables": {
+        "entries": 344373,
+        "terms": 847855
+      },
+      "bytes": 21688660,
+      "sha256": "0d740c0d88e8ec46a9c6663e1341c27ee8e6e280b0ac967f66b5c4be0297098c"
+    },
+    "extra": {
+      "tables": {
+        "entries": 327719,
+        "terms": 651384,
+        "extra_zh": 3124
+      },
+      "bytes": 19111412,
+      "sha256": "4af2108e799df688796dcda0dd3c9d699cb4fff3bbb06eabea4ab238a4714822"
+    },
+    "catalog": {
+      "tables": {
+        "concepts": 673601,
+        "groups_map": 689374,
+        "series": 167702,
+        "wiki_groups": 92,
+        "wiki_tags": 17315,
+        "wiki_aliases": 8496
+      },
+      "bytes": 28446180,
+      "sha256": "0acfd942442eaf200d4278b9fa27123b7e9adfd519f13bf3de5667ff6c32c84f"
+    },
+    "library": {
+      "tables": {
+        "documents": 10,
+        "combinations": 20920,
+        "catalog_rows": 26731,
+        "segments": 30154,
+        "glossary": 48,
+        "previews": 6373,
+        "phrases": 84427,
+        "combo_phrases": 526579,
+        "phrase_tags": 18496,
+        "web_refs": 8302,
+        "web_tags": 16499
+      },
+      "bytes": 8314936,
+      "sha256": "c59e2b1ad040434c89b0d017776c0d6c48eb4e91aa62b160f01c4cff39e8f1bc"
+    }
+  }
+}

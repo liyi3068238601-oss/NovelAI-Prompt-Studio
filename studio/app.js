@@ -682,15 +682,15 @@ async function detail(id,range=null){
   ${r.description?`<p class="note">${esc(r.description)}</p>`:''}
   <pre>${esc(r.prompt)}</pre>
   ${r.items.length?`<h3>单品 · 可单独插入</h3><div class="flow">${r.items.map((x,i)=>`<button class="quiet" data-item="${i}" title="${esc(x.prompt)}">＋ ${esc(x.title)}</button>`).join('')}</div>`:''}
-  <details ${tab==='codex'?'open':''}><summary>法典原文</summary><pre>${esc(r.raw)}</pre></details>`,
-  r.prompt?`<button id="starDetail">${icon('star')}收藏</button><button id="copyDetail">复制原组合</button>${control||'<button id="toPool" class="tinted">加入随机库</button>'}<button id="use" class="solid">插入${field==='negative'?'负面':'正面'}</button>`:'<button id="copyRaw" class="solid">复制原文</button>')
-  if(!r.prompt){$('#copyRaw').onclick=()=>copy(r.raw);return}
+  ${r.processed?'<small>整理版词库 · 保留分类与组合，未收录文档原文</small>':`<details ${tab==='codex'?'open':''}><summary>法典原文</summary><pre>${esc(r.raw)}</pre></details>`}`,
+  r.prompt?`<button id="starDetail">${icon('star')}收藏</button><button id="copyDetail">复制原组合</button>${control||'<button id="toPool" class="tinted">加入随机库</button>'}<button id="use" class="solid">插入${field==='negative'?'负面':'正面'}</button>`:`<button id="copyRaw" class="solid">${r.processed?'复制说明':'复制原文'}</button>`)
+  if(!r.prompt){$('#copyRaw').onclick=()=>copy(r.raw||r.description||r.title);return}
   if($('#toPool'))$('#toPool').onclick=()=>{
     const pre=/服|衣|装/.test(r.topic)?'outfit':/动作|互动|姿势/.test(r.topic)?'action':'scene'
     openDialog('将组合加入自定义候选',`<h3>${esc(r.title)}</h3><select id="poolFor">${groups.map(g=>option(g.id,g.label,pre)).join('')}</select><p class="hint">该类别优先从自定义候选抽取。已有候选会保留，可在随机配置里修改或清空。多行组合需手动整理，以免破坏角色或分镜结构。</p>`,
       '<button data-do="close">取消</button><button id="addToPool" class="solid">加入并配置</button>')
     $('#addToPool').onclick=()=>{
-     if(/[\r\n]/.test(r.prompt.trim())){toast('该组合含多行，请使用原文或按角色分配');return}
+     if(/[\r\n]/.test(r.prompt.trim())){toast('该组合含多行，请复制完整组合或按角色分配');return}
      const id=$('#poolFor').value,line=r.title.replace(/[=\n\r]/g,' ')+'='+r.prompt.trim()
      showConfig(id,line)
     }
@@ -713,7 +713,7 @@ async function detail(id,range=null){
      const k=p.kind==='character_uc'?'negative':'positive';current[k]=join(current[k],p.value)
     }
    }
-   doc.multi=true;role=0;field='positive';changed();renderEditors();options();toast('已分配正负词和角色，设置参数保留在原文中')
+   doc.multi=true;role=0;field='positive';changed();renderEditors();options();toast('已分配正负词和角色，设置参数保留在组合中')
   }
  }catch(err){toast(err.message)}
 }

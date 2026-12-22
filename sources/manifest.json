@@ -1,0 +1,102 @@
+{
+  "downloaded": "2026-12-22T18:18:42+08:00",
+  "files": [
+    {
+      "file": "sources/ffdkj/tag.sqlite",
+      "url": "https://raw.githubusercontent.com/ffdkj/ffdkj-Danbooru_Tag-Chinese-English-Translation-Table/7f87a39ed7a8f0b725774e127ed2815afd1963d1/tag.sqlite",
+      "bytes": 25419776,
+      "sha256": "1a75b03453be8add794edc782186c487cfa02676f1b569c47eb79681c10176ba"
+    },
+    {
+      "file": "sources/ffdkj/LICENSE",
+      "url": "https://raw.githubusercontent.com/ffdkj/ffdkj-Danbooru_Tag-Chinese-English-Translation-Table/7f87a39ed7a8f0b725774e127ed2815afd1963d1/LICENSE",
+      "bytes": 1082,
+      "sha256": "014b110a69780163b0a0a2ed87465d950dc3841694342115aab0db49fc2f3ccc"
+    },
+    {
+      "file": "sources/ffdkj/README.md",
+      "url": "https://raw.githubusercontent.com/ffdkj/ffdkj-Danbooru_Tag-Chinese-English-Translation-Table/7f87a39ed7a8f0b725774e127ed2815afd1963d1/README.md",
+      "bytes": 1611,
+      "sha256": "e7f02fc7a778e8ce61128eac7af9dc032301dfbd7a9a42c4b134227327d6ac78"
+    },
+    {
+      "file": "sources/amenorira/LICENSE",
+      "url": "https://raw.githubusercontent.com/amenorira/danbooru-tags-data-zh/1dbec95e6610eab4ea2afa84a422abca15d0995b/LICENSE",
+      "bytes": 1065,
+      "sha256": "d9db28b2e55ae4694f7ec9b38c3849cc604366a97470d347e7ef7d4e9e73e940"
+    },
+    {
+      "file": "sources/amenorira/README.md",
+      "url": "https://raw.githubusercontent.com/amenorira/danbooru-tags-data-zh/1dbec95e6610eab4ea2afa84a422abca15d0995b/README.md",
+      "bytes": 3615,
+      "sha256": "b15d36070f46d75494114203f5d7ce1dde4a327deb28046ff71fb1fff993c4d0"
+    },
+    {
+      "file": "sources/amenorira/tags/artist.csv",
+      "url": "https://raw.githubusercontent.com/amenorira/danbooru-tags-data-zh/1dbec95e6610eab4ea2afa84a422abca15d0995b/tags/artist.csv",
+      "bytes": 2407223,
+      "sha256": "12d12baec9263fda173f139722c07fd44955a876942eb6fb3e6ada313839dab9"
+    },
+    {
+      "file": "sources/amenorira/tags/character.csv",
+      "url": "https://raw.githubusercontent.com/amenorira/danbooru-tags-data-zh/1dbec95e6610eab4ea2afa84a422abca15d0995b/tags/character.csv",
+      "bytes": 4076846,
+      "sha256": "a33184041b5d5e463ba922093245635b36c94783fb245be6481029c0a019f2bb"
+    },
+    {
+      "file": "sources/amenorira/tags/copyright.csv",
+      "url": "https://raw.githubusercontent.com/amenorira/danbooru-tags-data-zh/1dbec95e6610eab4ea2afa84a422abca15d0995b/tags/copyright.csv",
+      "bytes": 1273553,
+      "sha256": "2050b44f3ae42dec4d77feefbdbc9a177fae13183d99357aa90eca24412209c3"
+    },
+    {
+      "file": "sources/amenorira/tags/general.csv",
+      "url": "https://raw.githubusercontent.com/amenorira/danbooru-tags-data-zh/1dbec95e6610eab4ea2afa84a422abca15d0995b/tags/general.csv",
+      "bytes": 2634534,
+      "sha256": "272621befbef4392f9ccc8a8a661408432de12da23982ea3a29a657c030c109f"
+    },
+    {
+      "file": "sources/amenorira/tags/meta.csv",
+      "url": "https://raw.githubusercontent.com/amenorira/danbooru-tags-data-zh/1dbec95e6610eab4ea2afa84a422abca15d0995b/tags/meta.csv",
+      "bytes": 58157,
+      "sha256": "077b75c9a57b14494906c243dfe332001924a539ea746e17db89efd9c5144fb7"
+    },
+    {
+      "file": "sources/lfn/LICENSE",
+      "url": "https://raw.githubusercontent.com/fuilyha56-wq/L.F.Novel.launcher/3b6c08351871476fc344b8d6144f70ab7686afa9/LICENSE",
+      "bytes": 1082,
+      "sha256": "bab19694a98d09c70d11f77a4c490a1aa9d53fb35e5af9952dd69fa9aca2d2e3"
+    },
+    {
+      "file": "sources/lfn/README.md",
+      "url": "https://raw.githubusercontent.com/fuilyha56-wq/L.F.Novel.launcher/3b6c08351871476fc344b8d6144f70ab7686afa9/tool/tag_catalog/README.md",
+      "bytes": 1825,
+      "sha256": "df68fb0de211ef74fd3f0e2738c931ca4a638fb6b9f3a6726ea64625f6561a89"
+    },
+    {
+      "file": "sources/lfn/source_lock.json",
+      "url": "https://raw.githubusercontent.com/fuilyha56-wq/L.F.Novel.launcher/3b6c08351871476fc344b8d6144f70ab7686afa9/tool/tag_catalog/source_lock.json",
+      "bytes": 1640,
+      "sha256": "1e07735c6624c9affb9e268b12be2c7eca6e7b6caf1542a0c9d9f96231399abf"
+    },
+    {
+      "file": "sources/lfn/zh_translations.json",
+      "url": "https://raw.githubusercontent.com/fuilyha56-wq/L.F.Novel.launcher/3b6c08351871476fc344b8d6144f70ab7686afa9/tool/tag_catalog/zh_translations.json",
+      "bytes": 155474,
+      "sha256": "602820ca19b6d8876e4af4d6c3fdb212adbe97bc5c2a466246a82c2f5a21390f"
+    },
+    {
+      "file": "sources/aliases/LICENSE",
+      "url": "https://raw.githubusercontent.com/DraconicDragon/dbr-e621-lists-archive/b46f08e5bc5ff98063c1f955786c43850a94b7c0/LICENSE",
+      "bytes": 1211,
+      "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e"
+    },
+    {
+      "file": "sources/aliases/danbooru_e621_merged.csv",
+      "url": "https://raw.githubusercontent.com/willmiao/ComfyUI-Lora-Manager/42f35be9d394ff62fc9e9a39b8c500b8f9b67bfe/refs/danbooru_e621_merged.csv",
+      "bytes": 5803016,
+      "sha256": "71297f7e4adaeae005cba1259b25a10374ed01e071cb4801a6195e709c32a9e5"
+    }
+  ],
+  "updated": "2026-12-22T18:22:12+08:00"
+}

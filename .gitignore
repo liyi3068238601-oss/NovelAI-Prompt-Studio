@@ -1,30 +1,29 @@
-# Personal imports, derived databases and upstream downloads stay on this machine.
+# Keep source documents, local databases, private notes and raw downloads off Git.
 /private/
 /data/
 /optional/
 /sources/*
+!/sources/manifest.json
 !/sources/lfn/
 !/sources/langbai/
-/sources/lfn/*
-!/sources/lfn/LICENSE
+!/sources/aliases/
+!/sources/amenorira/
+!/sources/ffdkj/
+!/sources/storyaura/
+/sources/*/*
+!/sources/*/LICENSE
+!/sources/*/manifest.json
 !/sources/lfn/classic-notices.md
-/sources/langbai/*
 !/sources/langbai/capsules.csv
-!/sources/langbai/LICENSE
-/studio/classic-data.js
 /README.local.md
-
-# Local snapshot builders are bound to specific unpublished source files.
-/tools/build.py
-/tools/categories.py
-/tools/danbooru*.py
-/tools/folio.py
-/tools/import_library.py
-/tools/langbai.py
-/tools/quicktag*.py
-/tools/verify_library.py
-/tools/verify_pools.py
-/tools/wardrobe.py
+/.restore-*/
+/library/*
+!/library/manifest.json
+!/library/README.md
+!/library/core.jsonl.xz
+!/library/extra.jsonl.xz
+!/library/catalog.jsonl.xz
+!/library/library.jsonl.xz
 
 __pycache__/
 *.py[cod]

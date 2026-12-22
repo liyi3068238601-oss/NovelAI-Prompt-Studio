@@ -57,7 +57,11 @@ def main():
         assert rows("combos",q="落斩",model="N5")[0]["title"]=="落斩"
         assert rows("combos",q="术语说明",view="codex")[0]["type"]=="术语说明"
         item=request("/api/detail",{"id":983})
-        assert item["model"]=="N4.5" and "water gun" in item["raw"] and item["urls"]
+        assert item["model"]=="N4.5" and "water gun" in item["prompt"] and item["urls"]
+        if item.get("processed"):
+            assert not item["raw"] and item["parts"]
+        else:
+            assert "water gun" in item["raw"]
         assert rows("suggest",q="夏装")[0]["kind"]=="combo"
     cases=[("backl","backlighting"),("星铁 星","stelle"),("回眸","looking back"),("流萤","firefly")]
     def check(pair):

@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "file": "LICENSE",
+      "sha256": "f635f3ff2c3a9e316b7b724b65afc30352304bb398e634f8da4155ff1ea15db3",
+      "bytes": 1087,
+      "url": "https://huggingface.co/datasets/StoryAura/Danbooru-Dataset-csv/resolve/53cb576fa9e765a1f685f6c76f20461f358f731a/LICENSE"
+    },
+    {
+      "file": "README.md",
+      "sha256": "060f7e3da302b654abf8d71ceb61f27a411c0ef35bdd88ed839afc46ab2d22b4",
+      "bytes": 11670,
+      "url": "https://huggingface.co/datasets/StoryAura/Danbooru-Dataset-csv/resolve/53cb576fa9e765a1f685f6c76f20461f358f731a/README.md"
+    },
+    {
+      "file": "danbooru_dataset_general_260820.csv",
+      "sha256": "b339a7e816e08736806ad4ddf06e4ff685719e8a744bf378fc7dc8dd9a172c0f",
+      "bytes": 9445163,
+      "url": "https://huggingface.co/datasets/StoryAura/Danbooru-Dataset-csv/resolve/53cb576fa9e765a1f685f6c76f20461f358f731a/danbooru_dataset_general_260820.csv"
+    },
+    {
+      "file": "danbooru_character_tags_corrected.csv",
+      "sha256": "b70c7b78703b7c81716e1d8bbd934345a72b113790432d2be9f58c91c610abb5",
+      "bytes": 18160533,
+      "url": "https://huggingface.co/datasets/StoryAura/Danbooru-Dataset-csv/resolve/53cb576fa9e765a1f685f6c76f20461f358f731a/danbooru_character_tags_corrected.csv"
+    }
+  ]
+}
