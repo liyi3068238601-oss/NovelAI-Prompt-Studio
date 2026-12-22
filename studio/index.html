@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovelAI · 提示词工作台</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panels.css"><link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+<nav id="rail" aria-label="主导航栏">
+<button class="hamburger" data-do="toggle" title="收起或展开设置面板" aria-label="收起或展开设置面板" data-icon="menu"></button>
+<button class="create" data-do="new" title="新建方案" aria-label="新建方案" data-icon="home"></button>
+<button data-do="work" data-icon="home" class="on">创作</button>
+<button data-do="library" data-icon="tag">词库</button>
+<button data-do="plans" data-icon="files">方案</button>
+<button data-do="config" data-icon="dice">随机</button>
+<button data-do="pins" data-icon="pin">固定词</button>
+<span class="push"></span>
+<button data-do="help" data-icon="help">指南</button>
+<button data-do="settings" data-icon="gear">设置</button>
+</nav>
+<header>
+<button data-do="toggle" class="plain mobile-toggle" title="创作设置" data-icon="menu"></button>
+<img src="logo.svg" width="32" alt=""><strong class="brand">NovelAI</strong><span class="wordmark">PROMPT STUDIO</span>
+<span class="push"></span>
+<button data-do="sync" class="sync">暂停保存 · 载入最新</button>
+<button data-do="new" class="plain mobile-new" aria-label="新建方案" data-icon="plus"></button>
+<button data-do="undo" title="撤销 Ctrl+Z" data-icon="undo" class="plain"></button>
+<button data-do="redo" title="重做 Ctrl+Shift+Z" data-icon="redo" class="plain"></button>
+<i class="divider"></i><span class="saved" id="saved"></span>
+<button data-do="save" data-icon="save" class="quiet">保存方案</button>
+</header>
+<aside id="settings">
+<div class="sidehead"><h2 data-icon="tune">创作设置</h2><button class="plain" data-icon="layout" data-do="toggle" title="收起设置"></button></div>
+<div id="options"></div>
+</aside>
+<div id="grip" role="separator" aria-orientation="vertical" aria-valuenow="310" aria-valuemin="240" aria-valuemax="440" tabindex="0" aria-label="调整左侧面板宽度"></div>
+<main>
+<div id="edit">
+<div id="rolebar"></div>
+<div id="editors"></div>
+<div id="presetbar"></div>
+</div>
+<section id="canvas">
+<div class="stagebar"><div class="switch">
+<button data-do="review" data-icon="eye" class="on">提示词预览</button><button data-do="compare" data-icon="shuffle">随机方案</button>
+</div>
+<button id="profile" data-do="config" title="选择随机模式"></button>
+<span class="push"></span>
+<div class="split primary"><button data-do="copy" data-icon="copy" id="mainCopy">复制正面提示词</button><button data-do="copy-menu" title="选择复制范围" aria-label="选择复制范围" data-icon="down"></button></div>
+</div>
+<div id="preview"></div>
+<div id="compare" hidden></div>
+</section>
+<footer><div class="split random"><button data-do="roll" data-icon="spark" title="随机提示词 · Alt + R">一键随机</button><button data-do="config" title="配置随机规则" aria-label="配置随机规则" data-icon="tune"></button></div></footer>
+</main>
+<section id="explore" aria-label="独立词库页" hidden>
+<div class="libraryhead">
+<div class="tabs">
+<button data-tab="tags" class="on" data-icon="capsule">灵感胶囊</button>
+<button data-tab="combos" data-icon="layers">组合词库</button>
+<button data-tab="codex" data-icon="book">法典</button>
+</div>
+<div class="searchbox" id="searchbox"><span data-icon="search"></span><input type="search" id="search" placeholder="搜索中英文标签" autocomplete="off" aria-label="搜索词库"><kbd>/</kbd></div>
+</div>
+<div id="filters"></div>
+<div id="results"></div>
+</section>
+<div id="tray" hidden></div>
+<div id="dock"><button data-do="stars" data-icon="star">收藏</button><button data-do="history" data-icon="history">历史</button><button data-do="related" data-icon="link">相关</button></div>
+<div id="suggest" hidden></div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>
